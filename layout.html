@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Leads Tracker{% endblock %}</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans">
+
+  <!-- Header -->
+  <header class="bg-blue-600 text-white shadow-md">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Leads Tracker</h1>
+      <nav>
+        <ul class="flex space-x-4">
+          <li><a href="/" class="hover:underline">Inicio</a></li>
+          <li><a href="/leads" class="hover:underline">Leads</a></li>
+          <li><a href="/about" class="hover:underline">Nosotros</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto p-6">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 py-6 text-center text-gray-700">
+      &copy; {{ current_year if current_year else "2025" }} Leads Tracker. Todos los derechos reservados.
+    </div>
+  </footer>
+
+</body>
+</html>
+

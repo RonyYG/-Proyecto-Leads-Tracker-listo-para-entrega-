@@ -1,0 +1,36 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Lista de Leads</h2>
+
+<table class="min-w-full border border-gray-300">
+    <thead class="bg-gray-200">
+        <tr>
+            <th class="border px-4 py-2">ID</th>
+            <th class="border px-4 py-2">Nombre</th>
+            <th class="border px-4 py-2">Correo</th>
+            <th class="border px-4 py-2">Teléfono</th>
+            <th class="border px-4 py-2">Interés</th>
+            <th class="border px-4 py-2">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lead in leads %}
+        <tr class="text-center">
+            <td class="border px-4 py-2">{{ lead[0] }}</td>
+            <td class="border px-4 py-2">{{ lead[1] }}</td>
+            <td class="border px-4 py-2">{{ lead[2] }}</td>
+            <td class="border px-4 py-2">{{ lead[3] }}</td>
+            <td class="border px-4 py-2">{{ lead[4] }}</td>
+            <td class="border px-4 py-2">
+                <a href="/edit/{{ lead[0] }}" class="bg-yellow-400 px-2 py-1 rounded text-white">Editar</a>
+                <a href="/delete/{{ lead[0] }}" class="bg-red-500 px-2 py-1 rounded text-white">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<a href="/" class="mt-4 inline-block text-blue-600 font-bold">Registrar nuevo Lead</a>
+{% endblock %}
+

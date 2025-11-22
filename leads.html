@@ -1,0 +1,142 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="min-h-screen bg-gray-100 p-6">
+  <h1 class="text-4xl font-bold text-center mb-8 text-gray-800">Registrar Lead</h1>
+
+  <!-- Formulario -->
+  <div class="max-w-xl mx-auto bg-white p-6 rounded-2xl shadow-2xl mb-8 transform transition duration-500 hover:scale-105">
+    <h2 class="text-2xl font-semibold mb-4 text-gray-700">Agregar/Actualizar Lead</h2>
+    <form id="leadForm" class="space-y-4">
+      <input type="text" id="name" placeholder="Nombre Completo" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-red-500">
+      <input type="email" id="email" placeholder="Correo Electrónico" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-red-500">
+      <input type="text" id="phone" placeholder="Teléfono" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-red-500">
+      <input type="text" id="interest" placeholder="Interés/Servicio" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-red-500">
+      
+      <!-- Nuevos campos -->
+      <input type="text" id="studyNotes" placeholder="Consultas de estudio / Notas" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-red-500">
+      <textarea id="message" placeholder="Mensaje adicional" class="w-full p-3 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-red-500"></textarea>
+      
+      <button type="submit" id="submitBtn" 
+        class="bg-red-600 text-white font-semibold px-6 py-3 rounded-lg shadow-lg hover:bg-red-700 hover:shadow-2xl transform transition duration-300 hover:animate-bounce">
+        Guardar
+      </button>
+    </form>
+  </div>
+
+  <!-- Tabla de Leads -->
+  <div class="max-w-6xl mx-auto bg-white p-6 rounded-2xl shadow-2xl">
+    <h2 class="text-2xl font-semibold mb-4 text-gray-700">Leads Registrados</h2>
+    <table class="w-full border-collapse">
+      <thead>
+        <tr class="bg-red-100 text-gray-700">
+          <th class="border px-4 py-2 text-left">ID</th>
+          <th class="border px-4 py-2 text-left">Nombre</th>
+          <th class="border px-4 py-2 text-left">Correo</th>
+          <th class="border px-4 py-2 text-left">Teléfono</th>
+          <th class="border px-4 py-2 text-left">Interés</th>
+          <th class="border px-4 py-2 text-left">Notas</th>
+          <th class="border px-4 py-2 text-left">Mensaje</th>
+          <th class="border px-4 py-2 text-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="leadTable">
+        <!-- Leads se agregan dinámicamente -->
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<script>
+let leads = JSON.parse(localStorage.getItem('leads')) || [];
+let currentId = leads.length ? Math.max(...leads.map(l => l.id)) + 1 : 1;
+let editingId = null;
+
+const leadForm = document.getElementById('leadForm');
+const leadTable = document.getElementById('leadTable');
+const submitBtn = document.getElementById('submitBtn');
+
+leadForm.addEventListener('submit', (e) => {
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const email = document.getElementById('email').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const interest = document.getElementById('interest').value.trim();
+  const studyNotes = document.getElementById('studyNotes').value.trim();
+  const message = document.getElementById('message').value.trim();
+
+  if(!name || !email || !phone || !interest){
+    alert('Por favor completa todos los campos obligatorios.');
+    return;
+  }
+
+  if(editingId !== null){
+    const index = leads.findIndex(l => l.id === editingId);
+    leads[index] = { id: editingId, name, email, phone, interest, studyNotes, message };
+    submitBtn.textContent = 'Guardar';
+    editingId = null;
+  } else {
+    leads.push({ id: currentId++, name, email, phone, interest, studyNotes, message });
+  }
+
+  localStorage.setItem('leads', JSON.stringify(leads));
+  leadForm.reset();
+  renderTable();
+});
+
+function renderTable(){
+  leadTable.innerHTML = '';
+  leads.forEach((lead, index) => {
+    const row = document.createElement('tr');
+    row.className = index % 2 === 0 ? 'bg-gray-50' : 'bg-white';
+    row.innerHTML = `
+      <td class="border px-4 py-2">${lead.id}</td>
+      <td class="border px-4 py-2">${lead.name}</td>
+      <td class="border px-4 py-2">${lead.email}</td>
+      <td class="border px-4 py-2">${lead.phone}</td>
+      <td class="border px-4 py-2">${lead.interest}</td>
+      <td class="border px-4 py-2">${lead.studyNotes}</td>
+      <td class="border px-4 py-2">${lead.message}</td>
+      <td class="border px-4 py-2 text-center space-x-2">
+        <button onclick="editLead(${lead.id})" 
+          class="bg-yellow-400 text-white font-semibold px-4 py-2 rounded-lg shadow hover:bg-yellow-500 hover:shadow-xl transform transition duration-300 hover:animate-bounce">
+          Editar
+        </button>
+        <button onclick="deleteLead(${lead.id})" 
+          class="bg-red-500 text-white font-semibold px-4 py-2 rounded-lg shadow hover:bg-red-600 hover:shadow-xl transform transition duration-300 hover:animate-bounce">
+          Eliminar
+        </button>
+      </td>
+    `;
+    leadTable.appendChild(row);
+  });
+}
+
+function editLead(id){
+  const lead = leads.find(l => l.id === id);
+  if(lead){
+    document.getElementById('name').value = lead.name;
+    document.getElementById('email').value = lead.email;
+    document.getElementById('phone').value = lead.phone;
+    document.getElementById('interest').value = lead.interest;
+    document.getElementById('studyNotes').value = lead.studyNotes;
+    document.getElementById('message').value = lead.message;
+    submitBtn.textContent = 'Actualizar';
+    editingId = id;
+  }
+}
+
+function deleteLead(id){
+  leads = leads.filter(l => l.id !== id);
+  localStorage.setItem('leads', JSON.stringify(leads));
+  if(editingId === id){
+    leadForm.reset();
+    submitBtn.textContent = 'Guardar';
+    editingId = null;
+  }
+  renderTable();
+}
+
+renderTable();
+</script>
+{% endblock %}
+

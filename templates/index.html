@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2 class="text-2xl font-bold mb-4">Registrar Lead</h2>
+
+<!-- Formulario -->
+<form action="/save" method="POST" class="bg-white p-6 rounded shadow-md max-w-md mb-6">
+    <div class="mb-4">
+        <label class="block font-semibold">Nombre Completo</label>
+        <input type="text" name="name" class="w-full border p-2 rounded" required>
+    </div>
+    <div class="mb-4">
+        <label class="block font-semibold">Correo Electrónico</label>
+        <input type="email" name="email" class="w-full border p-2 rounded" required>
+    </div>
+    <div class="mb-4">
+        <label class="block font-semibold">Teléfono</label>
+        <input type="text" name="phone" class="w-full border p-2 rounded" required>
+    </div>
+    <div class="mb-4">
+        <label class="block font-semibold">Interés/Servicio</label>
+        <input type="text" name="service" class="w-full border p-2 rounded" required>
+    </div>
+    <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700 transition">Guardar</button>
+</form>
+
+<!-- Tabla de Leads -->
+<h2 class="text-2xl font-bold mb-4">Lista de Leads</h2>
+<table class="min-w-full bg-white rounded shadow-md">
+    <thead class="bg-blue-700 text-white">
+        <tr>
+            <th class="py-2 px-4">ID</th>
+            <th class="py-2 px-4">Nombre</th>
+            <th class="py-2 px-4">Correo</th>
+            <th class="py-2 px-4">Teléfono</th>
+            <th class="py-2 px-4">Interés</th>
+            <th class="py-2 px-4">Fecha Registro</th>
+            <th class="py-2 px-4">Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for lead in leads %}
+        <tr class="border-t hover:bg-gray-100">
+            <td class="py-2 px-4">{{ lead[0] }}</td>
+            <td class="py-2 px-4">{{ lead[1] }}</td>
+            <td class="py-2 px-4">{{ lead[2] }}</td>
+            <td class="py-2 px-4">{{ lead[3] }}</td>
+            <td class="py-2 px-4">{{ lead[4] }}</td>
+            <td class="py-2 px-4">{{ lead[5] }}</td>
+            <td class="py-2 px-4 space-x-2">
+                <a href="/edit/{{ lead[0] }}" class="bg-yellow-400 px-2 py-1 rounded hover:bg-yellow-500">Editar</a>
+                <a href="/delete/{{ lead[0] }}" class="bg-red-500 px-2 py-1 rounded text-white hover:bg-red-600">Eliminar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

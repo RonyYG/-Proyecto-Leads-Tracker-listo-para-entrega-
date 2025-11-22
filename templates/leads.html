@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="max-w-5xl mx-auto">
+  <h2 class="text-3xl font-bold mb-6 text-gray-800">Lista de Leads</h2>
+
+  <div class="overflow-x-auto">
+    <table class="min-w-full bg-white shadow-lg rounded-lg">
+      <thead>
+        <tr class="bg-blue-600 text-white">
+          <th class="py-3 px-4">ID</th>
+          <th class="py-3 px-4">Nombre</th>
+          <th class="py-3 px-4">Correo</th>
+          <th class="py-3 px-4">Teléfono</th>
+          <th class="py-3 px-4">Servicio</th>
+          <th class="py-3 px-4">Fecha</th>
+          <th class="py-3 px-4">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for lead in leads %}
+        <tr class="text-gray-700 border-b hover:bg-gray-100">
+          <td class="py-2 px-4">{{ lead[0] }}</td>
+          <td class="py-2 px-4">{{ lead[1] }}</td>
+          <td class="py-2 px-4">{{ lead[2] }}</td>
+          <td class="py-2 px-4">{{ lead[3] }}</td>
+          <td class="py-2 px-4">{{ lead[4] }}</td>
+          <td class="py-2 px-4">{{ lead[5] }}</td>
+          <td class="py-2 px-4">
+            <a href="/edit/{{ lead[0] }}" class="text-blue-600 hover:underline">Editar</a> |
+            <a href="/delete/{{ lead[0] }}" class="text-red-600 hover:underline">Eliminar</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <a href="/" class="mt-6 inline-block text-blue-600 font-bold hover:underline">Nuevo Lead</a>
+</div>
+{% endblock %}
+
